@@ -1,0 +1,1714 @@
+[
+  {
+    "code": "U-01",
+    "title": "root 계정 원격접속 제한",
+    "category": "계정관리",
+    "severity": "상",
+    "summary": "root 계정으로 원격 로그인이 허용되어 있을 경우, 공격자가 root 계정의 패스워드만 획득하면 시스템의 모든 권한을 얻을 수 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "root",
+      "계정",
+      "원격접속"
+    ],
+    "source": {
+      "markdown": "u01.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-01"
+      }
+    },
+    "markdown_path": "u01.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-02",
+    "title": "패스워드 복잡성 설정",
+    "category": "계정관리",
+    "severity": "상",
+    "summary": "약한 패스워드 정책으로 인해 사전 공격(Dictionary Attack), 무차별 대입 공격(Brute Force Attack) 등에 취약할 수 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "패스워드",
+      "복잡성"
+    ],
+    "source": {
+      "markdown": "u02.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-02"
+      }
+    },
+    "markdown_path": "u02.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-03",
+    "title": "계정 잠금 임계값 설정",
+    "category": "계정관리",
+    "severity": "상",
+    "summary": "계정 잠금 기능이 설정되어 있지 않거나 부적절하게 설정된 경우, 무차별 대입 공격(Brute Force Attack)에 노출될 수 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "계정",
+      "잠금",
+      "임계값"
+    ],
+    "source": {
+      "markdown": "u03.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-03"
+      }
+    },
+    "markdown_path": "u03.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-04",
+    "title": "불필요한 계정 제거",
+    "category": "계정관리",
+    "severity": "상",
+    "summary": "불필요한 계정이 존재할 경우, 공격자가 해당 계정을 이용하여 시스템에 침입할 가능성이 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "불필요한",
+      "계정"
+    ],
+    "source": {
+      "markdown": "u04.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-04"
+      }
+    },
+    "markdown_path": "u04.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-05",
+    "title": "관리자 그룹에 최소한의 사용자 포함",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "상",
+    "summary": "관리자 그룹에 불필요한 사용자가 포함되어 있을 경우, 권한 오남용 및 시스템 보안 위험이 증가합니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "관리자",
+      "그룹에",
+      "최소한의",
+      "사용자"
+    ],
+    "source": {
+      "markdown": "u05.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-05"
+      }
+    },
+    "markdown_path": "u05.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-06",
+    "title": "Session Timeout 설정",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "상",
+    "summary": "세션 타임아웃이 설정되어 있지 않거나 부적절하게 긴 시간으로 설정된 경우, 장시간 방치된 세션이 악용될 수 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "Session",
+      "Timeout"
+    ],
+    "source": {
+      "markdown": "u06.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-06"
+      }
+    },
+    "markdown_path": "u06.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-07",
+    "title": "홈 디렉터리 소유자 및 권한 설정",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "상",
+    "summary": "사용자 홈 디렉터리의 소유자가 해당 사용자가 아니거나 부적절한 권한이 설정된 경우 보안상 위험합니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "소유자"
+    ],
+    "source": {
+      "markdown": "u07.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-07"
+      }
+    },
+    "markdown_path": "u07.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-08",
+    "title": "홈 디렉터리로 지정한 디렉터리의 존재 관리",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "상",
+    "summary": "/etc/passwd에 지정된 홈 디렉터리가 실제로 존재하지 않는 경우, 보안상 문제가 발생할 수 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "디렉터리로",
+      "지정한",
+      "디렉터리의",
+      "존재"
+    ],
+    "source": {
+      "markdown": "u08.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-08"
+      }
+    },
+    "markdown_path": "u08.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-09",
+    "title": "/etc/hosts 파일 소유자 및 권한 설정",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "상",
+    "summary": "/etc/hosts 파일을 관리자만 수정할 수 있도록 소유자와 권한을 제한합니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "/etc/hosts",
+      "소유자"
+    ],
+    "source": {
+      "markdown": "u09.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-09"
+      }
+    },
+    "markdown_path": "u09.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-10",
+    "title": "/etc/(x)inetd.conf 파일 소유자 및 권한 설정",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "상",
+    "summary": "`inetd` 또는 `xinetd` 슈퍼 데몬의 설정 파일은 다수의 네트워크 서비스를 일괄적으로 관리합니다. 해당 파일의 소유자나 권한이 적절하지 않으면 비인가자가 설정을 조작해 허용되지 않은 서비스를 열거나, 기존 서비스를 임의로 변경할 수 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "/etc/",
+      "inetd.conf",
+      "소유자"
+    ],
+    "source": {
+      "markdown": "u10.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-10"
+      }
+    },
+    "markdown_path": "u10.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-11",
+    "title": "/etc/syslog.conf 파일 소유자 및 권한 설정",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "상",
+    "summary": "`/etc/syslog.conf`(또는 배포판에 따라 `/etc/rsyslog.conf`)는 시스템 로그의 저장 위치와 레벨을 정의하는 중요 설정 파일입니다. 해당 파일의 소유자나 권한이 적절하지 않으면 비인가 사용자가 로그 저장 경로를 변경하거나 로그 기록 자체를 비활성화할 수 있어 침해 흔적을 은폐할 위험이 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "/etc/syslog.conf",
+      "소유자"
+    ],
+    "source": {
+      "markdown": "u11.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-11"
+      }
+    },
+    "markdown_path": "u11.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-12",
+    "title": "/etc/services 파일 소유자 및 권한 설정",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "상",
+    "summary": "`/etc/services` 파일은 시스템에서 사용하는 네트워크 서비스 이름과 기본 포트 번호를 정의합니다. 소유자나 권한이 적절하지 않으면 비인가 사용자가 포트 정의를 변경해 정상 서비스를 방해하거나, 허용되지 않은 포트를 열어 악성 서비스를 실행할 위험이 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "/etc/services",
+      "소유자"
+    ],
+    "source": {
+      "markdown": "u12.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-12"
+      }
+    },
+    "markdown_path": "u12.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-13",
+    "title": "SUID, SGID 설정 파일 점검",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "상",
+    "summary": "SUID/SGID가 설정된 실행 파일은 일시적으로 파일 소유자(또는 그룹)의 권한으로 동작합니다. 불필요한 파일에 이러한 권한이 부여되어 있으면, 공격자가 권한 상승을 통해 root 권한으로 명령을 실행할 위험이 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "SUID",
+      "SGID",
+      "SUID/SGID"
+    ],
+    "source": {
+      "markdown": "u13.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-13"
+      }
+    },
+    "markdown_path": "u13.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-14",
+    "title": "사용자 및 시스템 시작/환경 파일 소유자·권한 설정",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "상",
+    "summary": "사용자 홈 디렉터리의 환경 설정 파일(예: `.profile`, `.bashrc`, `.cshrc`, `.login`, `.exrc`, `.netrc` 등)은 명령 실행 경로나 초기 환경을 지정합니다. 권한이 느슨하거나 소유자가 적절하지 않으면, 비인가 사용자가 내용을 변조하여 정상 서비스 동작을 방해하거나 악성 명령을 삽입할 수 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "사용자",
+      "시스템",
+      "시작",
+      "소유자"
+    ],
+    "source": {
+      "markdown": "u14.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-14"
+      }
+    },
+    "markdown_path": "u14.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-15",
+    "title": "World Writable 파일 점검",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "상",
+    "summary": "모든 사용자에게 쓰기 권한이 부여된(World Writable) 파일은 누구나 내용을 수정하거나 삭제할 수 있어 악성 코드 삽입, 서비스 방해, 권한 상승 공격에 이용될 수 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "World",
+      "Writable"
+    ],
+    "source": {
+      "markdown": "u15.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-15"
+      }
+    },
+    "markdown_path": "u15.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-16",
+    "title": "/dev에 존재하지 않는 Device 파일 점검",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "상",
+    "summary": "`/dev` 디렉터리는 실제 장치 파일만 존재해야 합니다. 공격자는 루트킷 등을 숨기기 위해 가짜 디바이스 파일을 만들기도 하며, 잘못된 장치 파일은 시스템 오류를 유발할 수 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "/dev",
+      "존재하지",
+      "않는",
+      "Device"
+    ],
+    "source": {
+      "markdown": "u16.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-16"
+      }
+    },
+    "markdown_path": "u16.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-17",
+    "title": "$HOME/.rhosts 및 /etc/hosts.equiv 사용 금지",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "상",
+    "summary": "`/etc/hosts.equiv`와 사용자 홈 디렉터리의 `.rhosts` 파일은 r-command(rlogin, rsh 등) 접근을 제어합니다. 해당 파일에 모든 호스트를 허용하거나(`+`), 권한이 느슨하면 인증 없이 root 권한으로 접속이 허용될 수 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "HOME/.rhosts",
+      "/etc/hosts.equiv",
+      "금지"
+    ],
+    "source": {
+      "markdown": "u17.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-17"
+      }
+    },
+    "markdown_path": "u17.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-18",
+    "title": "접속 IP 및 포트 제한",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "상",
+    "summary": "Telnet, FTP 등 네트워크 서비스에 접속 IP와 포트 제한을 적용하지 않으면, 누구나 서비스를 이용해 시스템에 접근할 수 있습니다. TCP Wrapper, iptables 등으로 허용된 호스트만 접속하도록 제한해야 합니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "접속",
+      "IP",
+      "포트",
+      "FTP"
+    ],
+    "source": {
+      "markdown": "u18.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-18"
+      }
+    },
+    "markdown_path": "u18.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-19",
+    "title": "finger 서비스 비활성화",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "`finger` 서비스는 시스템 사용자 정보를 조회할 수 있는 진단 도구입니다. 서비스를 활성화한 채로 두면 외부에서 사용자 계정 정보가 노출되어 패스워드 추측 공격 등의 위험이 커집니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "finger"
+    ],
+    "source": {
+      "markdown": "u19.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-19"
+      }
+    },
+    "markdown_path": "u19.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-20",
+    "title": "Anonymous FTP 비활성화",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "Anonymous FTP(익명 FTP)는 `anonymous` 또는 `ftp` 계정으로 별도 인증 없이 접속할 수 있도록 하는 기능입니다. 쓰기 권한이 열려 있거나 디렉터리 접근 통제가 미흡하면, 공격자가 악성 파일을 업로드하거나 시스템 정보를 수집하는 데 악용할 수 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "Anonymous",
+      "FTP"
+    ],
+    "source": {
+      "markdown": "u20.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-20"
+      }
+    },
+    "markdown_path": "u20.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-21",
+    "title": "r 계열 서비스 비활성화",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "r-command 사용을 통한 원격 접속은 NET Backup 또는 클러스터링 등 용도로 사용되기도 하나, 인증 없이 관리자 원격접속이 가능하여 이에 대한 보안위협을 방지하고자 함. rsh, rlogin, rexec 등의 r command를 이용하여 원격에서 인증절차 없이 터미널 접속, 쉘 명령어를 실행이 가능함.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "계열",
+      "NET"
+    ],
+    "source": {
+      "markdown": "u21.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-21"
+      }
+    },
+    "markdown_path": "u21.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-22",
+    "title": "crond 관련 파일 소유자 및 권한 설정",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "`crontab` 명령과 Cron 관련 설정 파일은 시스템에서 반복 작업을 수행하도록 예약하는 핵심 요소입니다. 소유자나 권한이 느슨하면 일반 사용자가 임의로 예약 작업을 등록하거나 악성 스크립트를 실행해 시스템을 손상시킬 수 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "crond",
+      "관련",
+      "소유자"
+    ],
+    "source": {
+      "markdown": "u22.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-22"
+      }
+    },
+    "markdown_path": "u22.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-23",
+    "title": "DoS 공격에 취약한 서비스 비활성화",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "시스템 보안성을 높이기 위해 취약점이 많이 발표된 echo, discard, daytime,chargen, ntp, snmp 등 서비스를 중지함. 해당 서비스가 활성화되어 있는 경우 시스템 정보 유 출 및 DoS(서비스 거부공격)의 대상이 될 수 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "DoS",
+      "공격에",
+      "취약한"
+    ],
+    "source": {
+      "markdown": "u23.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-23"
+      }
+    },
+    "markdown_path": "u23.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-24",
+    "title": "NFS 서비스 비활성화",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "NFS(Network File System)는 원격 파일시스템을 로컬처럼 마운트해 사용하는 서비스입니다. 불필요하게 활성화되어 있거나, 보안 설정 없이 사용하면 비인가자가 파일을 읽거나 변경할 수 있고, 루트 권한 확보에도 악용될 수 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "NFS"
+    ],
+    "source": {
+      "markdown": "u24.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-24"
+      }
+    },
+    "markdown_path": "u24.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-25",
+    "title": "NFS 접근 통제",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "접근권한이 없는 비인가자의 접근을 통제함. 접근제한 설정이 적 절하지 않을 경우 인증절차 없이 비인가자의 디렉터리나파일의 접근이 가능하 며, 해당 공유 시스템에 원격으로 마운트하여 중요 파일을 변조하거나 유출할 위험이 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "NFS"
+    ],
+    "source": {
+      "markdown": "u25.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-25"
+      }
+    },
+    "markdown_path": "u25.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-26",
+    "title": "automountd 제거",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "로컬 공격자가 automountd 데몬에 RPC(Remote Procedure Call)를 보 낼 수있는 취약점이 존재하기 때문에 해당 서비스가 실행중일 경우 서비스를 중지시키기 위함. 파일 시스템의 마운트 옵션을 변경하여 root 권한을 획득할 수 있으며, 로컬공격자가 automountd 프로세스 권한으로 임의의 명령을 실행할 수 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "automountd",
+      "RPC"
+    ],
+    "source": {
+      "markdown": "u26.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-26"
+      }
+    },
+    "markdown_path": "u26.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-27",
+    "title": "RPC 서비스 확인",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "다양한 취약성(버퍼 오버플로우, Dos, 원격실행 등)이 존재하는 RPC 서비스를 점검하여 해당 서비스를 비활성화 하도록 함. 버퍼 오버플로우(Buffer Overflow), Dos, 원격실행 등의 취약성이 존재하는RPC 서비스를 통해 비인가자의 root 권한 획득 및 침해사고 발생 위험이 있으므로 서비스를 중지하여야 함.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "RPC"
+    ],
+    "source": {
+      "markdown": "u27.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-27"
+      }
+    },
+    "markdown_path": "u27.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-28",
+    "title": "NIS, NIS+ 점검",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "안전하지 않은 NIS 서비스를 비활성화 하고 안전한 NIS+ 서비스를 활성화하여 시스템 보안수 준을 향상하고자 함. 보안상 취약한 서비스인 NIS를 사용하는 경우 비인가자가 타시스템의 root권한 획득이 가능하므로 사용하지 않는 것이 가장 바람직하나 만약 NIS를사용해야 하는 경우 사용자 정보보안에 많은 문제점을 내포하고 있는 NIS보다 NIS+를 사용하는 것을 권장함.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "NIS",
+      "NIS+"
+    ],
+    "source": {
+      "markdown": "u28.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-28"
+      }
+    },
+    "markdown_path": "u28.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-29",
+    "title": "tftp, talk 서비스 비활성화",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "안전하지 않거나 불필요한 서비스를 제거함으로 써 시스템 보안성 및 리소스의 효율적 운용. 사용하지 않는 서비스나 취약점이 발표된 서비스 운용 시 공격 시도 가능.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "tftp",
+      "talk"
+    ],
+    "source": {
+      "markdown": "u29.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-29"
+      }
+    },
+    "markdown_path": "u29.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-30",
+    "title": "Sendmail 버전 점검",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "Sendmail 서비스 사용 목적 검토 및 취약점이 없는 버전의 사용 유무 점검으로 최적화된 Sendmail 서비스의 운영. 취약점이 발견된 Sendmail 버전의 경우 버 퍼 오버플로우(Buffer Overflow)공격에 의한 시스템 권한 획득 및 주요 정보 요 출 가능성이 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "Sendmail",
+      "버전"
+    ],
+    "source": {
+      "markdown": "u30.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-30"
+      }
+    },
+    "markdown_path": "u30.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-31",
+    "title": "스팸 메일 릴레이 제한",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "스팸 메일 서버로의 악용방지 및 서버 과부하의 방지를 위함. SMTP 서버의 릴레이 기능을 제한하지 않는 경우, 악의적인 사용 목적을 가진 사용자들이 스팸메일 서버로 사용하거나 Dos공격의 대상이 될 수 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "스팸",
+      "메일",
+      "릴레이",
+      "SMTP"
+    ],
+    "source": {
+      "markdown": "u31.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-31"
+      }
+    },
+    "markdown_path": "u31.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-32",
+    "title": "일반사용자의 Sendmail 실행 방지",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "일반사용자의 q 옵션을 제한하여 Sendmail 설정 및 메일 큐를 강제적으로drop 시킬 수 없게 하여 비인가자에 의한 SMTP 서비스 오류 방지. 일반 사용자가 q 옵션을 이용해서 메일 큐, Sendmail 설정을 보거나 메일 큐를 강제적으로 drop 시 킬 수 있어 악의적으로 SMTP 서버의 오류를 발생시킬 수 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "일반사용자의",
+      "Sendmail",
+      "실행",
+      "방지"
+    ],
+    "source": {
+      "markdown": "u32.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-32"
+      }
+    },
+    "markdown_path": "u32.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-33",
+    "title": "DNS 보안 버전 패치",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "취약점이 발표되지 않은 BIND 버전의 사용을 목적으로 함. 최신버전(2016.01 기 준 9.10.3-P2) 이하의 버전에서는 서비스거부 공격, 버 퍼오버플로우(Buffer Overflow) 및 DNS 서버 원격 침입 등의 취약성이 존재함.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "DNS",
+      "버전",
+      "BIND"
+    ],
+    "source": {
+      "markdown": "u33.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-33"
+      }
+    },
+    "markdown_path": "u33.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-34",
+    "title": "DNS Zone Transfer 설정 제한",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "Zone Transfer는 Primary DNS와 Secondary DNS 간에 존 정보를 동기화하기 위한 기능입니다. 허용 대상이 제한되지 않으면, 외부 공격자가 Zone Transfer를 요청하여 전체 도메인 정보(호스트명, IP, 네트워크 구조 등)를 수집할 수 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "DNS",
+      "Zone",
+      "Transfer",
+      "IP"
+    ],
+    "source": {
+      "markdown": "u34.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-34"
+      }
+    },
+    "markdown_path": "u34.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-35",
+    "title": "웹서비스 디렉토리 리스팅 제거",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "Apache 등 웹 서버 설정에서 `Options Indexes`가 활성화되어 있으면, 디렉터리 내 파일 목록이 외부에 그대로 노출됩니다. 백업 파일, 소스 코드, 설정 파일 등 외부에 공개되면 안 되는 자료가 노출될 수 있고, 공격자가 시스템 구조를 파악하는 데 악용됩니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "웹서비스",
+      "리스팅"
+    ],
+    "source": {
+      "markdown": "u35.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-35"
+      }
+    },
+    "markdown_path": "u35.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-36",
+    "title": "웹서비스 웹 프로세스 권한 제한",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "Apache 데몬을 root 권한으로 구동하지 않고 별도의 권한으로 구동함으로써 침해사고 발생 시 피해범위 확산 방지를 목적으로 함. 웹서비스 데몬을 root 권한으로 실행시 웹서비스가 파일을 생성, 수정하는과정에서 웹서비스에 해 당하지 않는 파일도 root 권한에 의해 쓰기가 가능하며 해킹 발생시 root 권한이 노출 될 수 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "웹서비스",
+      "프로세스"
+    ],
+    "source": {
+      "markdown": "u36.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-36"
+      }
+    },
+    "markdown_path": "u36.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-37",
+    "title": "웹서비스 상위 디렉토리 접근 금지",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "상위 경로 이동 명령으로 비인가자의 특정 디렉터리에 대한 접근 및 열 람을제한하여 중요 파일 및 데이터 보호를 목적으로 함. 상위 경로로 이동하는 것이 가능할 경우 접근하고자 하는 디렉터리의 하위경로에 접속하여 상위경로로 이동함으로 써 악의적인 목적을 가진 사용자의접근이 가능함.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "웹서비스",
+      "상위",
+      "금지"
+    ],
+    "source": {
+      "markdown": "u37.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-37"
+      }
+    },
+    "markdown_path": "u37.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-38",
+    "title": "웹서비스 불필요한 파일 제거",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "Apache 설치 시 디 폴트로 설치되는 불필요한 파일을 제거함을 목적으로 함.. Apache 설치 시 htdocs 디렉터리 내에 매뉴얼 파일은 시스템 관련정보를노출하거나 해킹에 악용될 수 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "웹서비스",
+      "불필요한"
+    ],
+    "source": {
+      "markdown": "u38.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-38"
+      }
+    },
+    "markdown_path": "u38.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-39",
+    "title": "웹서비스 심볼릭 링크 사용 금지",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "웹 서비스 디렉터리에서 심볼릭 링크(`FollowSymLinks`)나 `Alias` 설정을 무분별하게 허용하면, 웹 루트 밖의 민감한 경로나 시스템 루트를 노출시킬 수 있습니다. 공격자는 링크를 통해 시스템 파일을 열람하거나 악성 스크립트를 실행할 수 있습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "웹서비스",
+      "심볼릭",
+      "링크",
+      "금지"
+    ],
+    "source": {
+      "markdown": "u39.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-39"
+      }
+    },
+    "markdown_path": "u39.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-40",
+    "title": "웹서비스 파일 업로드 및 다운로드 제한",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "기반시설 특성상 원칙적으로 파일 업로드 및 다운로드를 금지하고 있지 만불가피하게 필요시 용량 사이즈를 제한함으로써 불필요한 업로드와 다운로드를 방지해 서버의 과부하 예방 및 자원을 효율적으로 관리하기 위함. 악의적 목적을 가진 사용자가 반복 업로드 및 웹 쉘 공격 등으로 시스템 권한을 탈취하거나 대용 량 파일의 반복 업로드로 서버자원을 고 갈시키는 공격의 위험이 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "웹서비스",
+      "업로드",
+      "다운로드"
+    ],
+    "source": {
+      "markdown": "u40.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-40"
+      }
+    },
+    "markdown_path": "u40.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-41",
+    "title": "웹서비스 영역의 분리",
+    "category": "서비스 관리",
+    "severity": "상",
+    "summary": "웹 서비스 영역과 시스템 영역을 분리시 켜서 웹 서비스의 침해가 시스템 영역으로 확장될 가능성을 최소화하기 위함. 웹 서버의 루트 디렉터리와 OS의 루트 디렉터리를 다 르게 지정하지 않았을경우, 비인가자가 웹 서비스를 통해 해 킹이 성공할 경우 시스템 영역 까지 접근이 가능하여 피해가 확장될 수 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "웹서비스",
+      "영역의",
+      "분리",
+      "OS"
+    ],
+    "source": {
+      "markdown": "u41.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-41"
+      }
+    },
+    "markdown_path": "u41.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-42",
+    "title": "최신 보안패치 및 벤더 권고사항 적용",
+    "category": "패치 관리",
+    "severity": "상",
+    "summary": "주기적인 패치 적용을 통하여 보안성 및 시스템 안정성을 확보함. 최신 보안패치가 적용되지 않을 경우, 이미 알려진 취약점을 통하여 공격자에 의해 시스템 침해사고 발생 가능성이 존재함.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "최신",
+      "보안패치",
+      "벤더",
+      "권고사항"
+    ],
+    "source": {
+      "markdown": "u42.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-42"
+      }
+    },
+    "markdown_path": "u42.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-43",
+    "title": "로그의 정기적 검토 및 보고",
+    "category": "로그 관리",
+    "severity": "상",
+    "summary": "정기적인 로그 점검을 통해 안정적인 시스템 상 태 유지 및 외부 공격 여부를 파악하기 위함. 로그의 검토 및 보고 절차가 없는 경우 외부 침입 시도에 대한 식별이 누락될 수 있고, 침입 시도가 의심되는 사례 발견 시 관련 자료를 분석하여 해당장비에 대한 접근을 차단하는 등의 추가 조치가 어려움.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "로그의",
+      "정기적",
+      "검토",
+      "보고"
+    ],
+    "source": {
+      "markdown": "u43.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-43"
+      }
+    },
+    "markdown_path": "u43.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-44",
+    "title": "root 이외의 UID가 ‘0’ 금지",
+    "category": "계정관리",
+    "severity": "중",
+    "summary": "root 계정과 동일한 UID가 존재하는지 점검하여 root권한이 일반 사용자 계정이나 비인가자의 접근 위협에 안전하 게 보호되고 있는지 확인하기 위함. root 계정과 동일 UID가 설정되어 있는 일반사용자 계정도 root 권한을 부여받아 관리자가 실행 할 수 있는 모든 작업이 가능함(서비스 시작, 중지,재부팅, root 권한 파일 편집 등)/root와 동일한 UID를 사용하 므로 사용자 감사 추적 시 어려움이 발생함.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "root",
+      "이외의",
+      "UID",
+      "금지"
+    ],
+    "source": {
+      "markdown": "u44.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-44"
+      }
+    },
+    "markdown_path": "u44.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-45",
+    "title": "root 계정 su 사용 제한",
+    "category": "계정관리",
+    "severity": "하",
+    "summary": "`su` 명령은 다른 계정(특히 root)으로 전환할 때 사용됩니다. 모든 사용자가 `su`를 실행할 수 있도록 허용하면, 권한 상승 위험이 커집니다. 특정 그룹에 속한 사용자만 `su` 명령을 사용할 수 있도록 제한해야 합니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "root",
+      "계정",
+      "su"
+    ],
+    "source": {
+      "markdown": "u45.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-45"
+      }
+    },
+    "markdown_path": "u45.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-46",
+    "title": "패스워드 최소 길이 설정",
+    "category": "계정관리",
+    "severity": "중",
+    "summary": "패스워드 길이가 짧으면 사전 대입 공격, 무차별 대입 공격 등에 취약합니다. 운영 정책에서 최소 8자 이상(특수문자 포함 등)을 요구하도록 설정해야 합니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "패스워드",
+      "길이"
+    ],
+    "source": {
+      "markdown": "u46.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-46"
+      }
+    },
+    "markdown_path": "u46.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-47",
+    "title": "패스워드 최대 사용기간 설정",
+    "category": "계정관리",
+    "severity": "중",
+    "summary": "패스워드를 장기간 변경하지 않으면 유출 위험이 커집니다. 최대 사용 기간을 90일(12주) 이하로 제한해 정기적인 변경을 강제해야 합니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "패스워드",
+      "사용기간"
+    ],
+    "source": {
+      "markdown": "u47.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-47"
+      }
+    },
+    "markdown_path": "u47.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-48",
+    "title": "패스워드 최소 사용기간 설정",
+    "category": "계정관리",
+    "severity": "중",
+    "summary": "패스워드 최소 사용기간을 설정하지 않으면 사용자가 즉시 여러 번 변경해 이전 암호로 되돌리는 방식으로 정책을무력화할 수 있습니다. 최소 사용기간과 패스워드 이력(History) 설정을 함께 적용해야 합니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "패스워드",
+      "사용기간"
+    ],
+    "source": {
+      "markdown": "u48.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-48"
+      }
+    },
+    "markdown_path": "u48.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-49",
+    "title": "불필요한 계정 제거",
+    "category": "계정관리",
+    "severity": "하",
+    "summary": "불필요한 계정이 존재하는지 점검하여 관리되지 않은 계정에 의한 침입에대비하는지 확인하기 위함. 로그인이 가능하고 현재 사용하지 않는 불필요한 계정은 사용 중인 계정보다상대적으로 관리가 취약하여 공격자의 목표가 되어 계정이 탈취 될 수 있음※ 퇴직, 전직, 휴직 등의 사유발생시 즉시 권한을 회수.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "불필요한",
+      "계정"
+    ],
+    "source": {
+      "markdown": "u49.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-49"
+      }
+    },
+    "markdown_path": "u49.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-50",
+    "title": "관리자 그룹에 최소한의 계정 포함",
+    "category": "계정관리",
+    "severity": "하",
+    "summary": "관리자 그룹에 최소한의 계정 만 존재하는지 점검하여 불필요하 게 권한이 남용되고 있는지 확인하기 위함. 시스템을 관리하는 root 계정이 속한 그룹은 시스템 운영 파일에 대한 접근권한이 부여되어 있으 므로 해당 관리자 그룹에 속한 계정이 비인가자에 게유출될 경우 관리자 권한으로 시스템에 접근하여 계정 정보 유 출, 환경설정파일 및 디렉터리 변 조 등의 위협이 존재함.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "관리자",
+      "그룹에",
+      "최소한의",
+      "계정"
+    ],
+    "source": {
+      "markdown": "u50.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-50"
+      }
+    },
+    "markdown_path": "u50.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-51",
+    "title": "계정이 존재하지 않는 GID 금지",
+    "category": "계정관리",
+    "severity": "하",
+    "summary": "시스템에 불필요한 그룹이 존재하는지 점검하여 불필요한 그룹의 소유권으로 설정되어 있는 파일의 노출에 의해 발생할 수 있는 위험에 대한 대비가되어 있는지 확인하기 위함. 계정이 존재하지 않는 그룹은 현재 사용되고 있는 그룹이 아 닌 불필요한 그룹으로 삭제 조치가 필요함.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "계정이",
+      "존재하지",
+      "않는",
+      "GID"
+    ],
+    "source": {
+      "markdown": "u51.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-51"
+      }
+    },
+    "markdown_path": "u51.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-52",
+    "title": "동일한 UID 금지",
+    "category": "계정관리",
+    "severity": "중",
+    "summary": "UID가 동일한 사용자 계정을 점검함으로 써 타 사용자 계정 소유의 파일 및 디렉터리로의 악의적 접근 예방 및 침해사고 시 명확한 감사추적을 목적으로 함. 중복된 UID가 존재할 경우 시스템은 동일한 사용자로 인 식하여 소유자의 권한이 중복되어 불필요한 권한이 부여되 며 시스템 로그를 이용한 감사 추적시 사용자가 구분되지 않음 (권한 할 당은 그룹권한을 이용하여 운영).",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "동일한",
+      "UID",
+      "금지"
+    ],
+    "source": {
+      "markdown": "u52.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-52"
+      }
+    },
+    "markdown_path": "u52.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-53",
+    "title": "사용자 shell 점검",
+    "category": "계정관리",
+    "severity": "하",
+    "summary": "로그인이 불필요한 계정에 쉘 설정을 제거하여, 로그인이 필요하지 않은 계정을 통한 시스템 명령어를 실행하지 못하게 하기 위함. 로그인이 불필요한 계정은 일반적으로 OS 설치 시 기 본적으로 생성되는 계정으로 쉘이 설정되어 있을 경우, 공격자는 기 본 계정들을 이용하여 시스템에 명령어를 실행 할 수 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "사용자",
+      "shell",
+      "OS"
+    ],
+    "source": {
+      "markdown": "u53.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-53"
+      }
+    },
+    "markdown_path": "u53.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-54",
+    "title": "Session Timeout 설정",
+    "category": "계정관리",
+    "severity": "하",
+    "summary": "사용자 터미널 세션에 시간 제한(Session Timeout)을 두지 않으면, 로그인된 세션이 장시간 방치되면서 비인가자가 동일 화면을 이용해 시스템을 조작할 수 있습니다. 일정 시간 입력이 없으면 자동으로 세션을 종료하도록 설정해야 합니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "Session",
+      "Timeout"
+    ],
+    "source": {
+      "markdown": "u54.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-54"
+      }
+    },
+    "markdown_path": "u54.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-55",
+    "title": "hosts. lpd 파일 소유자 및 권한 설정",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "하",
+    "summary": "비인가자의 임의적인 hosts.lpd 변 조를 막기 위해 hosts.lpd 파일 삭제 또는소유자 및 권한 관리를 해 야 함. hosts.lpd 파일의 접근권한이 적 절하지 않을 경우 비인가자가 /etc/hosts.lpd파일을 수정하여 허용 된 사용자의 서비스를 방해할 수 있으 며, 호스트 정보를 획득 할 수 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "hosts",
+      "lpd",
+      "소유자"
+    ],
+    "source": {
+      "markdown": "u55.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-55"
+      }
+    },
+    "markdown_path": "u55.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-56",
+    "title": "UMASK 설정 관리",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "중",
+    "summary": "잘못 설정된 UMASK 값으로 인해 신 규 파일에 대한 과도한 권한 부여되는것을 방지하기 위함. 잘못된 UMASK 값으로 인해 파일 및 디렉터리 생성시 과도하게 퍼미션이부여 될 수 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "UMASK"
+    ],
+    "source": {
+      "markdown": "u56.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-56"
+      }
+    },
+    "markdown_path": "u56.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-57",
+    "title": "홈디렉토리 소유자 및 권한 설정",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "상",
+    "summary": "사용자 홈 디렉터리 내 설정파일이 비인가자에 의한 변 조를 방지함. 홈 디렉터리 내 설정파일 변 조 시 정상적인 서비스 이용이 제한 될 우려가존재함.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "홈디렉토리",
+      "소유자"
+    ],
+    "source": {
+      "markdown": "u57.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-57"
+      }
+    },
+    "markdown_path": "u57.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-58",
+    "title": "홈디렉토리로 지정한 디렉토리의 존재 관리",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "중",
+    "summary": "home 이외 사용자의 홈 디렉터리 존재 여부를 점검하여 비인가자가 시스템 명령어의 무단 사용을 방지하기 위함. passwd 파일에 설정 된 홈디렉터리가 존재하지 않는 경우, 해 당 계정으로 로그인시 홈디렉터리가 루트 디렉터리(“/“)로 할 당되어 접근이 가능함.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "홈디렉토리로",
+      "지정한",
+      "디렉토리의",
+      "존재"
+    ],
+    "source": {
+      "markdown": "u58.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-58"
+      }
+    },
+    "markdown_path": "u58.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-59",
+    "title": "숨겨진 파일 및 디렉토리 검색 및 제거",
+    "category": "파일 및 디렉터리 관리",
+    "severity": "하",
+    "summary": "숨겨진 파일 및 디렉터리 중 의심스러운 내용은 정상 사용자가 아 닌 공격자에 의해 생성되었을 가능성이 높음으로 이를 발견하여 제거함. 공격자는 숨겨진 파일 및 디렉터리를 통해 시스템 정보 습득, 파일 임의 변경 등을 할 수 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "숨겨진",
+      "검색"
+    ],
+    "source": {
+      "markdown": "u59.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-59"
+      }
+    },
+    "markdown_path": "u59.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-60",
+    "title": "ssh 원격접속 허용",
+    "category": "서비스 관리",
+    "severity": "중",
+    "summary": "비교적 안전한 SSH 프로토 콜을 사용함으로써 스니핑 등 아이디/패스워드의누출의 방지를 목적으로 함. 원격 접속 시 Telnet, FTP 등은 암호화되지 않은 상 태로 데이터를 전송하기때문에 아이디/패스워드 및 중요 정보가 외부로 유 출될 위험성이 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "ssh",
+      "원격접속",
+      "허용",
+      "SSH"
+    ],
+    "source": {
+      "markdown": "u60.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-60"
+      }
+    },
+    "markdown_path": "u60.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-61",
+    "title": "ftp 서비스 확인",
+    "category": "서비스 관리",
+    "severity": "하",
+    "summary": "취약한 서비스인 FTP서비스를 가 급적 제한함을 목적으로 함. FTP 서비스는 통신구간이 평문으로 전송되어 계정정보(아이디, 패스워드) 및전송 데이터의 스니핑이 가능함.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "ftp",
+      "FTP"
+    ],
+    "source": {
+      "markdown": "u61.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-61"
+      }
+    },
+    "markdown_path": "u61.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-62",
+    "title": "ftp 계정 shell 제한",
+    "category": "서비스 관리",
+    "severity": "중",
+    "summary": "FTP 서비스 설치 시 기 본으로 생성되는 ftp 계정은 로그인이 필요하지 않은계정으로 쉘을 제한하여 해당 계정으로의 시스템 접근을 차단하기 위함. 불필요한 기본 계정에 쉘(Shell)을 부여할 경우, 공격자에 게 해당 계정이 노출되어 ftp 기본 계정으로 시스템 접근하여 공격이 가능해 짐.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "ftp",
+      "계정",
+      "shell",
+      "FTP"
+    ],
+    "source": {
+      "markdown": "u62.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-62"
+      }
+    },
+    "markdown_path": "u62.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-63",
+    "title": "ftpusers 파일 소유자 및 권한 설정",
+    "category": "서비스 관리",
+    "severity": "하",
+    "summary": "비인가자들의 ftp 접속을 차단하기 위해 ftpusers 파일 소유자 및 권한을 관리해야함. ftpusers 파일에 인가되지 않은 사용자를 등록하여 해 당 계정을 이용, 불법적인 FTP 서비스에 접근이 가능함.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "ftpusers",
+      "소유자",
+      "FTP"
+    ],
+    "source": {
+      "markdown": "u63.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-63"
+      }
+    },
+    "markdown_path": "u63.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-64",
+    "title": "ftpusers 파일 설정(FTP 서비스 root 계정 접근제한)",
+    "category": "서비스 관리",
+    "severity": "중",
+    "summary": "root의 FTP 직접 접속을 방지하여 root 패스워드 정보를 노출되지 않도록하기 위함. FTP 서비스는 아이디 및 패스워드가 암호화되지 않은 채로 전송되어 스니핑에 의해서 관리자 계정의 아이디 및 패스워드가 노출될 수 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "ftpusers",
+      "FTP",
+      "root",
+      "계정"
+    ],
+    "source": {
+      "markdown": "u64.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-64"
+      }
+    },
+    "markdown_path": "u64.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-65",
+    "title": "at 서비스 권한 설정",
+    "category": "서비스 관리",
+    "severity": "중",
+    "summary": "FTP 서비스 설치 시 기 본으로 생성되는 ftp 계정은 로그인이 필요하지 않은계정으로 쉘을 제한하여 해당 계정으로의 시스템 접근을 차단하기 위함. 불필요한 기본 계정에 쉘(Shell)을 부여할 경우, 공격자에 게 해당 계정이 노출되어 ftp 기본 계정으로 시스템 접근하여 공격이 가능해 짐.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "at",
+      "FTP"
+    ],
+    "source": {
+      "markdown": "u65.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-65"
+      }
+    },
+    "markdown_path": "u65.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-66",
+    "title": "SNMP 서비스 구동 점검",
+    "category": "서비스 관리",
+    "severity": "중",
+    "summary": "불필요한 SNMP 서비스 활성화로 인해 필요 이상의 정보가 노출되는 것을막기 위해 SNMP 서비스를 중지해야함. SNMP 서비스로 인하여 시스템의 주요 정보 유 출 및 정보의 불법수정이 발생할 수 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "SNMP",
+      "구동"
+    ],
+    "source": {
+      "markdown": "u66.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-66"
+      }
+    },
+    "markdown_path": "u66.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-67",
+    "title": "SNMP 서비스 Community String의 복잡성 설정",
+    "category": "서비스 관리",
+    "severity": "중",
+    "summary": "Community String 기 본 설정인 Public, Private는 공 개된 내용으로 공격자가이를 이용하여 SNMP 서비스를 통해 시스템 정보를 얻을 수 있기 때문에Community String을 유 추하지 못하도록 설정해야함. Community String은 Default로 public, private로 설정 된 경우가 많으며, 이를 변경하지 않으 면 이 String을 악용하여 환경설정 파일 열 람 및 수정을 통한 공격, 간단한 정보수집에서부터 관리자 권한 획득 및 Dos공격까지 다양한 형태의 공격이 가능함.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "SNMP",
+      "Community",
+      "String",
+      "복잡성"
+    ],
+    "source": {
+      "markdown": "u67.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-67"
+      }
+    },
+    "markdown_path": "u67.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-68",
+    "title": "로그온 시 경고 메시지 제공",
+    "category": "서비스 관리",
+    "severity": "하",
+    "summary": "비인가자들에게 서버에 대한 불필요한 정보를 제공하지 않고, 서버 접속 시관계자만 접속해야 한다는 경각심을 심어 주기위해 경고 메시지 설정이 필요함. 로그인 배너가 설정되지 않을 경우 배너에 서버 OS 버전 및 서비스 버전이공격자에게 노출될 수 있으며 공격자는 이러한 정보를 통하여 해 당 OS 및서비스의 취약점을 이용하여 공격을 시도할 수 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "경고",
+      "메시지",
+      "제공",
+      "OS"
+    ],
+    "source": {
+      "markdown": "u68.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-68"
+      }
+    },
+    "markdown_path": "u68.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-69",
+    "title": "NFS 설정파일 접근권한",
+    "category": "서비스 관리",
+    "severity": "중",
+    "summary": "비인가자에 의한 불법적인 외부 시스템 마운트를 차단하기 위해 NFS 접근제어 파일의 소유자 및 파일 권한을 설정. NFS 접근제어 설정파일에 대한 권한 관리가 이 루어지지 않을 시 인가되지않은 사용자를 등록하고 파일시스템을 마운트하여 불법적인 변 조를 시도할수 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "NFS",
+      "설정파일",
+      "접근권한"
+    ],
+    "source": {
+      "markdown": "u69.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-69"
+      }
+    },
+    "markdown_path": "u69.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-70",
+    "title": "expn, vrfy 명령어 제한",
+    "category": "서비스 관리",
+    "severity": "중",
+    "summary": "SMTP 서비스의 expn, vrfy 명령을 통한 정보 유 출을 막기 위하여 두 명령어를 사용하지 못하게 옵션을 설정해야함. VRFY, EXPN 명령어를 통하여 특정 사용자 계정의 존재유무를 알 수 있고,사용자의 정보를 외부로 유 출 할 수 있음.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "expn",
+      "vrfy",
+      "명령어",
+      "SMTP"
+    ],
+    "source": {
+      "markdown": "u70.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-70"
+      }
+    },
+    "markdown_path": "u70.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-71",
+    "title": "Apache 웹 서비스 정보 숨김",
+    "category": "서비스 관리",
+    "severity": "중",
+    "summary": "Apache HTTP Server는 기본 설정에서 응답 헤더(`Server`)나 오류 페이지에 웹 서버 버전과 운영체제 정보 등을 노출합니다. 이러한 정보는 공격자가 취약점을 찾는 데 악용될 수 있으므로 최소한의 정보만 제공하도록 제한해야 합니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "Apache",
+      "숨김",
+      "HTTP"
+    ],
+    "source": {
+      "markdown": "u71.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-71"
+      }
+    },
+    "markdown_path": "u71.md",
+    "updatedAt": null
+  },
+  {
+    "code": "U-72",
+    "title": "정책에 따른 시스템 로깅 설정",
+    "category": "로그 관리",
+    "severity": "하",
+    "summary": "보안 사고 발생 시 원인 분석과 각종 침해 사실을 확인하기 위해서는 체계적인 로그 기록이 필요합니다. 로깅 설정이 되어 있지 않으면 사건 원인 규명이 어렵고, 법적 이슈에 대비할 충분한 증거를 확보하기 어렵습니다.",
+    "os": [
+      "UNIX/Linux"
+    ],
+    "tags": [
+      "책에",
+      "따른",
+      "시스템"
+    ],
+    "source": {
+      "markdown": "u72.md",
+      "pdf": {
+        "file": "KISA_vulnerability_guide.pdf",
+        "section": "U-72"
+      }
+    },
+    "markdown_path": "u72.md",
+    "updatedAt": null
+  }
+]
