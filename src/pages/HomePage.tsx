@@ -52,6 +52,10 @@ export default function HomePage() {
   const [previewContent, setPreviewContent] = useState<string>("");
   const [previewLoading, setPreviewLoading] = useState(false);
   const [previewError, setPreviewError] = useState<string | null>(null);
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(() => {
+    if (typeof window === "undefined") return true;
+    return window.innerWidth > 960;
+  });
 
   const filtered = useMemo(() => {
     if (!data) return [];
@@ -230,6 +234,19 @@ export default function HomePage() {
     };
   }, [activeVulnerability]);
 
+  useEffect(() => {
+    if (!previewContent) return;
+    const container = document.getElementById("previewContent");
+    if (!container) return;
+    container.querySelectorAll("pre").forEach((block, index) => {
+      block.setAttribute("tabindex", "0");
+      block.setAttribute("role", "region");
+      if (!block.getAttribute("aria-label")) {
+        block.setAttribute("aria-label", `코드 블록 ${index + 1}`);
+      }
+    });
+  }, [previewContent]);
+
   const uniqueValues = (items: Vulnerability[], field: "severity" | "category") =>
     Array.from(new Set(items.map((item) => item[field]).filter(Boolean))).sort();
 
@@ -337,182 +354,223 @@ export default function HomePage() {
         </button>
       </header>
 
-      <section className="search-section">
-        <form
-          id="searchForm"
-          className="search-form"
-          autoComplete="off"
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (!searchTerm.trim()) return;
-            pushSearchHistory(searchTerm.trim());
-            setPage(1);
-          }}
-        >
-          <label className="visually-hidden" htmlFor="searchInput">
-            검색어 입력
-          </label>
-          <input
-            id="searchInput"
-            type="search"
-            placeholder="취약점 번호(U-01) 혹은 키워드(SSH, 비밀번호 등)를 입력하세요"
-            value={searchTerm}
-            onChange={(event) => {
-              setSearchTerm(event.target.value);
+      <main className="home-main">
+        <section className="search-section">
+          <form
+            id="searchForm"
+            className="search-form"
+            autoComplete="off"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (!searchTerm.trim()) return;
+              pushSearchHistory(searchTerm.trim());
               setPage(1);
             }}
-          />
-          <button type="submit" className="primary-btn">
-            검색
-          </button>
-        </form>
-
-        <div className="filter-row">
-          <div className="filter-group">
-            <label htmlFor="severityFilter">중요도</label>
-            <select
-              id="severityFilter"
-              value={filters.severity}
-              onChange={(event) =>
-                setFilters((prev) => ({ ...prev, severity: event.target.value }))
-              }
-            >
-              <option value="">전체</option>
-              {uniqueValues(data ?? [], "severity").map((value) => (
-                <option key={value} value={value}>
-                  {value}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="filter-group">
-            <label htmlFor="categoryFilter">카테고리</label>
-            <select
-              id="categoryFilter"
-              value={filters.category}
-              onChange={(event) =>
-                setFilters((prev) => ({ ...prev, category: event.target.value }))
-              }
-            >
-              <option value="">전체</option>
-              {uniqueValues(data ?? [], "category").map((value) => (
-                <option key={value} value={value}>
-                  {value}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="filter-group">
-            <label htmlFor="osFilter">OS</label>
-            <select
-              id="osFilter"
-              value={filters.os}
-              onChange={(event) =>
-                setFilters((prev) => ({ ...prev, os: event.target.value }))
-              }
-            >
-              <option value="">전체</option>
-              {osValues.map((value) => (
-                <option key={value} value={value}>
-                  {value}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="filter-group">
-            <label htmlFor="tagFilter">태그</label>
-            <select
-              id="tagFilter"
-              value={filters.tag}
-              onChange={(event) =>
-                setFilters((prev) => ({ ...prev, tag: event.target.value }))
-              }
-            >
-              <option value="">전체</option>
-              {tagValues.map((value) => (
-                <option key={value} value={value}>
-                  {value}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="filter-group">
-            <label htmlFor="pageSizeSelect">페이지당</label>
-            <select
-              id="pageSizeSelect"
-              value={settings.pageSize}
-              onChange={(event) => {
-                const next = Number(event.target.value);
-                setPageSize(next);
-                setPage(1);
-              }}
-            >
-              {[10, 20, 30, 50].map((size) => (
-                <option key={size} value={size}>
-                  {size}개
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div className="filter-row filter-row--secondary">
-          <label className="favorites-toggle">
+          >
+            <label className="visually-hidden" htmlFor="searchInput">
+              검색어 입력
+            </label>
             <input
-              type="checkbox"
-              checked={showFavoritesOnly}
+              id="searchInput"
+              type="search"
+              placeholder="취약점 번호(U-01) 혹은 키워드(SSH, 비밀번호 등)를 입력하세요"
+              value={searchTerm}
               onChange={(event) => {
-                setShowFavoritesOnly(event.target.checked);
+                setSearchTerm(event.target.value);
                 setPage(1);
               }}
             />
-            <span>즐겨찾기만 보기</span>
-          </label>
-        </div>
-
-        <div className="chips-row__wrapper">
-          <div id="searchHistory" className="chips-row" aria-live="polite">
-            {settings.searchHistory.map((term) => (
-              <div className="chip" key={term}>
-                <span
-                  onClick={() => {
-                    setSearchTerm(term);
-                    setPage(1);
-                  }}
-                >
-                  {term}
-                </span>
-                <button
-                  type="button"
-                  className="chip__remove"
-                  aria-label={`${term} 검색어 삭제`}
-                  onClick={() => removeSearchHistory(term)}
-                >
-                  ×
-                </button>
-              </div>
-            ))}
-          </div>
-          {settings.searchHistory.length > 0 && (
-            <button
-              id="clearHistoryBtn"
-              className="link-btn"
-              type="button"
-              onClick={clearSearchHistory}
-            >
-              전체 삭제
+            <button type="submit" className="primary-btn">
+              검색
             </button>
-          )}
-        </div>
-      </section>
+          </form>
 
-      <main className="workspace">
-        <section className="results" aria-live="polite">
+          <div className="filter-row filter-row--primary">
+            <div className="filter-group">
+              <label htmlFor="severityFilter">중요도</label>
+              <select
+                id="severityFilter"
+                value={filters.severity}
+                onChange={(event) =>
+                  setFilters((prev) => ({ ...prev, severity: event.target.value }))
+                }
+              >
+                <option value="">전체</option>
+                {uniqueValues(data ?? [], "severity").map((value) => (
+                  <option key={value} value={value}>
+                    {value}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="filter-group">
+              <label htmlFor="categoryFilter">카테고리</label>
+              <select
+                id="categoryFilter"
+                value={filters.category}
+                onChange={(event) =>
+                  setFilters((prev) => ({ ...prev, category: event.target.value }))
+                }
+              >
+                <option value="">전체</option>
+                {uniqueValues(data ?? [], "category").map((value) => (
+                  <option key={value} value={value}>
+                    {value}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="secondary-btn filter-toggle"
+            aria-expanded={showAdvancedFilters}
+            aria-controls="advancedFilters"
+            onClick={() => setShowAdvancedFilters((prev) => !prev)}
+          >
+            {showAdvancedFilters ? "고급 필터 접기" : "고급 필터 펼치기"}
+          </button>
+
+          <div
+            id="advancedFilters"
+            className={`filter-row filter-row--advanced${showAdvancedFilters ? " is-open" : ""}`}
+          >
+            <div className="filter-group">
+              <label htmlFor="osFilter">OS</label>
+              <select
+                id="osFilter"
+                value={filters.os}
+                onChange={(event) =>
+                  setFilters((prev) => ({ ...prev, os: event.target.value }))
+                }
+              >
+                <option value="">전체</option>
+                {osValues.map((value) => (
+                  <option key={value} value={value}>
+                    {value}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="filter-group">
+              <label htmlFor="tagFilter">태그</label>
+              <select
+                id="tagFilter"
+                value={filters.tag}
+                onChange={(event) =>
+                  setFilters((prev) => ({ ...prev, tag: event.target.value }))
+                }
+              >
+                <option value="">전체</option>
+                {tagValues.map((value) => (
+                  <option key={value} value={value}>
+                    {value}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="filter-group">
+              <label htmlFor="pageSizeSelect">페이지당</label>
+              <select
+                id="pageSizeSelect"
+                value={settings.pageSize}
+                onChange={(event) => {
+                  const next = Number(event.target.value);
+                  setPageSize(next);
+                  setPage(1);
+                }}
+              >
+                {[10, 20, 30, 50].map((size) => (
+                  <option key={size} value={size}>
+                    {size}개
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="filter-row filter-row--secondary">
+            <label className="favorites-toggle">
+              <input
+                type="checkbox"
+                checked={showFavoritesOnly}
+                onChange={(event) => {
+                  setShowFavoritesOnly(event.target.checked);
+                  setPage(1);
+                }}
+              />
+              <span>즐겨찾기만 보기</span>
+            </label>
+          </div>
+
+          <div className="chips-row__wrapper">
+            <div id="searchHistory" className="chips-row" aria-live="polite">
+              {settings.searchHistory.map((term) => (
+                <div className="chip" key={term}>
+                  <span
+                    onClick={() => {
+                      setSearchTerm(term);
+                      setPage(1);
+                    }}
+                  >
+                    {term}
+                  </span>
+                  <button
+                    type="button"
+                    className="chip__remove"
+                    aria-label={`${term} 검색어 삭제`}
+                    onClick={() => removeSearchHistory(term)}
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
+            {settings.searchHistory.length > 0 && (
+              <button
+                id="clearHistoryBtn"
+                className="link-btn"
+                type="button"
+                onClick={clearSearchHistory}
+              >
+                전체 삭제
+              </button>
+            )}
+          </div>
+        </section>
+
+        <div className="workspace">
+          <section className="results" aria-live="polite">
+            <h2 className="visually-hidden">취약점 목록</h2>
           {loading && <p className="empty-state">취약점 정보를 불러오는 중입니다...</p>}
           {error && <p className="empty-state">{error}</p>}
 
           {!loading && !error && (
             <>
+              {activeVulnerability && (
+                <section className="mobile-active-preview" aria-label="선택된 취약점 요약">
+                  <div className="mobile-active-preview__line">
+                    <span className="preview-pill">{activeVulnerability.code}</span>
+                    <span
+                      className={`preview-pill preview-pill--severity ${getSeverityToneClass(
+                        activeVulnerability.severity,
+                      )}`}
+                    >
+                      중요도: {activeVulnerability.severity}
+                    </span>
+                  </div>
+                  <h3 className="mobile-active-preview__title">{activeVulnerability.title}</h3>
+                  <p className="mobile-active-preview__summary">{activeVulnerability.summary}</p>
+                  <Link
+                    to={`/detail/${activeVulnerability.code}`}
+                    className="secondary-btn secondary-btn--link mobile-active-preview__cta"
+                    onClick={() => handleSelect(activeVulnerability)}
+                  >
+                    상세 페이지 열기
+                  </Link>
+                </section>
+              )}
               <div id="resultsContainer" className="results-grid">
                 {currentItems.map((item) => {
                   const isFavorite = settings.favorites.includes(item.code);
@@ -522,6 +580,13 @@ export default function HomePage() {
                       key={item.code}
                       className={`card${isActive ? " is-active" : ""}`}
                       onClick={() => handleSelect(item)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          handleSelect(item);
+                        }
+                      }}
+                      tabIndex={0}
                     >
                       <header className="card-header">
                         <div>
@@ -558,6 +623,11 @@ export default function HomePage() {
                         <button
                           type="button"
                           className={`favorite-btn${isFavorite ? " is-favorite" : ""}`}
+                          aria-label={
+                            isFavorite
+                              ? `${item.code} 즐겨찾기 해제`
+                              : `${item.code} 즐겨찾기 추가`
+                          }
                           onClick={(event) => {
                             event.stopPropagation();
                             toggleFavorite(item.code);
@@ -595,9 +665,9 @@ export default function HomePage() {
               )}
             </>
           )}
-        </section>
+          </section>
 
-        <aside className="preview-panel">
+          <aside className="preview-panel">
           {activeVulnerability ? (
             <div className="preview-card">
               <header className="preview-card__header">
@@ -622,7 +692,12 @@ export default function HomePage() {
                 <h2 className="preview-card__title">{activeVulnerability.title}</h2>
               </header>
 
-              <div className="preview-content-wrapper preview-content-wrapper--expanded">
+              <div
+                className="preview-content-wrapper preview-content-wrapper--expanded"
+                tabIndex={0}
+                role="region"
+                aria-label={`${activeVulnerability.title} 미리보기`}
+              >
                 {previewLoading && (
                   <p className="preview-placeholder">미리보기를 불러오는 중입니다...</p>
                 )}
@@ -655,7 +730,8 @@ export default function HomePage() {
               )}
               {settings.favorites.map((code) => (
                 <li key={code} className="favorite-item">
-                  <span
+                  <button
+                    type="button"
                     className="favorite-item__link"
                     onClick={() => {
                       setActiveCode(code);
@@ -663,15 +739,20 @@ export default function HomePage() {
                     }}
                   >
                     {code}
-                  </span>
-                  <button type="button" onClick={() => toggleFavorite(code)}>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`${code} 즐겨찾기 삭제`}
+                    onClick={() => toggleFavorite(code)}
+                  >
                     삭제
                   </button>
                 </li>
               ))}
             </ul>
           </section>
-        </aside>
+          </aside>
+        </div>
       </main>
     </div>
   );

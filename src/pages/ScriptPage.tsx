@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { marked } from "marked";
 import { supabase } from "../lib/supabaseClient";
@@ -8,6 +8,12 @@ import { decorateCodeBlocks } from "../utils/decorateCodeBlocks";
 
 marked.setOptions({ gfm: true, breaks: true });
 
+interface ScriptSection {
+  id: string;
+  title: string;
+  level: 2 | 3 | 4;
+}
+
 export default function ScriptPage() {
   const { user, logout } = useAuth();
   const { settings, setTheme } = useSettings();
@@ -15,6 +21,50 @@ export default function ScriptPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [scriptUrl, setScriptUrl] = useState<string | null>(null);
+
+  const { renderedContent, sections } = useMemo(() => {
+    if (!content) {
+      return { renderedContent: "", sections: [] as ScriptSection[] };
+    }
+
+    const parser = new DOMParser();
+    const parsed = parser.parseFromString(content, "text/html");
+    const nextSections: ScriptSection[] = [];
+    const usedIds = new Set<string>();
+
+    const headings = Array.from(
+      parsed.body.querySelectorAll("h2, h3, h4"),
+    ) as HTMLHeadingElement[];
+
+    headings.forEach((heading, index) => {
+      const title = heading.textContent?.trim();
+      if (!title) return;
+
+      const level = Number(heading.tagName.replace("H", "")) as 2 | 3 | 4;
+      const base = title
+        .toLowerCase()
+        .replace(/\s+/g, "-")
+        .replace(/[^\w가-힣-]+/g, "")
+        .replace(/-{2,}/g, "-")
+        .replace(/^-|-$/g, "") || `section-${index + 1}`;
+
+      let id = base;
+      let duplicate = 2;
+      while (usedIds.has(id)) {
+        id = `${base}-${duplicate}`;
+        duplicate += 1;
+      }
+
+      usedIds.add(id);
+      heading.id = id;
+      nextSections.push({ id, title, level });
+    });
+
+    return {
+      renderedContent: parsed.body.innerHTML,
+      sections: nextSections,
+    };
+  }, [content]);
 
   useEffect(() => {
     async function fetchMarkdown() {
@@ -38,7 +88,9 @@ export default function ScriptPage() {
         setContent(typeof html === "string" ? html : String(html));
         const { data: scriptData, error: scriptError } = await supabase.storage
           .from("scripts")
-          .createSignedUrl("Security_Patch_3.12(rocky).php", 60 * 10);
+          .createSignedUrl("Security_Patch_3.12(rocky).php", 60 * 10, {
+            download: "Security_Patch_3.12(rocky).php",
+          });
         if (scriptError) {
           console.error("스크립트 다운로드 링크 생성 실패", scriptError);
           setScriptUrl(null);
@@ -58,10 +110,23 @@ export default function ScriptPage() {
   }, []);
 
   useEffect(() => {
-    if (!content) return;
+    if (!renderedContent) return;
     const container = document.getElementById("scriptContent");
     decorateCodeBlocks(container);
-  }, [content]);
+  }, [renderedContent]);
+
+  useEffect(() => {
+    if (!renderedContent) return;
+    const container = document.getElementById("scriptArticle");
+    if (!container) return;
+    container.querySelectorAll("pre").forEach((block, index) => {
+      block.setAttribute("tabindex", "0");
+      block.setAttribute("role", "region");
+      if (!block.getAttribute("aria-label")) {
+        block.setAttribute("aria-label", `코드 블록 ${index + 1}`);
+      }
+    });
+  }, [renderedContent]);
 
   return (
     <div className="detail-wrapper">
@@ -107,7 +172,7 @@ export default function ScriptPage() {
         </div>
       </header>
 
-      <main id="scriptContent" className="detail-main" aria-live="polite">
+      <main id="scriptContent" className="detail-main detail-main--docs" aria-live="polite">
         {loading && (
           <div className="detail-loading">
             <p>스크립트 안내 문서를 불러오는 중입니다...</p>
@@ -115,37 +180,51 @@ export default function ScriptPage() {
         )}
         {error && <div className="detail-message is-error">{error}</div>}
         {!loading && !error && (
-          <>
-            <div className="script-download">
-              <div className="script-download__info">
-                <span className="script-download__label">자동 조치 스크립트</span>
-                <span className="script-download__filename">Security_Patch_3.12(rocky).php</span>
-              </div>
-              {scriptUrl ? (
-                <a
-                  className="primary-btn script-download__btn"
-                  href={scriptUrl}
-                  download="Security_Patch_3.12(rocky).php"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  다운로드
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  className="secondary-btn script-download__btn"
-                  disabled
-                >
-                  준비 중
-                </button>
+          <div className="detail-layout">
+            <aside className="detail-sidebar">
+              <section className="script-download script-download--stacked">
+                <div className="script-download__info">
+                  <span className="script-download__label">자동 조치 스크립트</span>
+                  <span className="script-download__filename">Security_Patch_3.12(rocky).php</span>
+                </div>
+                {scriptUrl ? (
+                  <a
+                    className="primary-btn script-download__btn"
+                    href={scriptUrl}
+                    download="Security_Patch_3.12(rocky).php"
+                    rel="noopener noreferrer"
+                  >
+                    다운로드
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    className="secondary-btn script-download__btn"
+                    disabled
+                  >
+                    준비 중
+                  </button>
+                )}
+              </section>
+              {sections.length > 0 && (
+                <nav className="detail-outline" aria-label="자동 조치 스크립트 문서 목차">
+                  <h2>문서 목차</h2>
+                  <ol>
+                    {sections.map((section) => (
+                      <li key={section.id} className={`is-level-${section.level}`}>
+                        <a href={`#${section.id}`}>{section.title}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
               )}
-            </div>
+            </aside>
             <article
-              className="detail-article"
-              dangerouslySetInnerHTML={{ __html: content }}
+              id="scriptArticle"
+              className="detail-article detail-article--rich"
+              dangerouslySetInnerHTML={{ __html: renderedContent }}
             />
-          </>
+          </div>
         )}
       </main>
 

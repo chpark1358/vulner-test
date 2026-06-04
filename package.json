@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "supabase:recovery": "node scripts/generate-supabase-recovery.mjs",
+    "supabase:upload-storage": "node scripts/upload-supabase-storage.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.76.1",

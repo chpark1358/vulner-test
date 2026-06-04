@@ -12,16 +12,19 @@ const downloadItems = [
     label: "사용법 가이드",
     filename: "RockySecHelper_UserGuide.pdf",
     path: "RockySecHelper_UserGuide.pdf",
+    description: "프로그램 설치, 점검 실행, 결과 확인 방법을 단계별로 정리한 문서입니다.",
   },
   {
     label: "취약점 조치 안내서",
     filename: "Remediation_Guide.pdf",
     path: "Remediation_Guide.pdf",
+    description: "탐지된 취약점의 조치 기준과 운영 시 주의사항을 설명합니다.",
   },
   {
     label: "취약점 조치 프로그램",
     filename: "RockySecHelper.exe",
     path: "RockySecHelper.exe",
+    description: "취약점 점검/조치 기능을 실행하는 메인 프로그램 파일입니다.",
   },
 ];
 
@@ -41,11 +44,27 @@ export default function HelperPage() {
       try {
         const nextUrls: Record<string, string> = {};
         const failures: string[] = [];
+        const { data: objects, error: listError } = await supabase.storage
+          .from(DOWNLOAD_BUCKET)
+          .list("", { limit: 100 });
+
+        if (listError) {
+          throw listError;
+        }
+
+        const existingFiles = new Set((objects ?? []).map((object) => object.name));
 
         for (const item of downloadItems) {
+          if (!existingFiles.has(item.path)) {
+            failures.push(item.filename);
+            continue;
+          }
+
           const { data, error: signedError } = await supabase.storage
             .from(DOWNLOAD_BUCKET)
-            .createSignedUrl(item.path, SIGNED_URL_TTL);
+            .createSignedUrl(item.path, SIGNED_URL_TTL, {
+              download: item.filename,
+            });
 
           if (signedError || !data?.signedUrl) {
             failures.push(item.filename);
@@ -123,46 +142,52 @@ export default function HelperPage() {
         </div>
       </header>
 
-      <main className="detail-main" aria-live="polite">
+      <main className="detail-main detail-main--helper" aria-live="polite">
         {loading && (
           <div className="detail-loading">
             <p>다운로드 링크를 불러오는 중입니다...</p>
           </div>
         )}
         {!loading && (
-          <>
-            {downloadItems.map((item) => {
-              const url = downloadUrls[item.filename];
-              return (
-                <div key={item.filename} className="script-download">
-                  <div className="script-download__info">
-                    <span className="script-download__label">{item.label}</span>
-                    <span className="script-download__filename">{item.filename}</span>
-                  </div>
-                  {url ? (
-                    <a
-                      className="primary-btn script-download__btn"
-                      href={url}
-                      download={item.filename}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      다운로드
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      className="secondary-btn script-download__btn"
-                      disabled
-                    >
-                      준비 중
-                    </button>
-                  )}
-                </div>
-              );
-            })}
+          <section className="helper-downloads" aria-label="프로그램 다운로드 목록">
+            <header className="helper-downloads__header">
+              <h2>다운로드 항목</h2>
+              <p>링크는 생성 후 약 10분 동안 유효합니다.</p>
+            </header>
+            <div className="helper-downloads__grid">
+              {downloadItems.map((item) => {
+                const url = downloadUrls[item.filename];
+                return (
+                  <article key={item.filename} className="helper-download-card">
+                    <div className="helper-download-card__meta">
+                      <span className="helper-download-card__label">{item.label}</span>
+                      <h3>{item.filename}</h3>
+                      <p>{item.description}</p>
+                    </div>
+                    {url ? (
+                      <a
+                        className="primary-btn helper-download-card__btn"
+                        href={url}
+                        download={item.filename}
+                        rel="noopener noreferrer"
+                      >
+                        다운로드
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        className="secondary-btn helper-download-card__btn"
+                        disabled
+                      >
+                        준비 중
+                      </button>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
             {error && <div className="detail-message is-error">{error}</div>}
-          </>
+          </section>
         )}
       </main>
 

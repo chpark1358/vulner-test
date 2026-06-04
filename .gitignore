@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Local analysis / generated recovery payloads
+.graphify/
+supabase/storage/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

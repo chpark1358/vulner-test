@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { marked } from "marked";
 import { supabase } from "../lib/supabaseClient";
@@ -10,6 +10,12 @@ import { applyVulnerabilityOverride, normalizeVulnerabilityContent } from "../ut
 
 marked.setOptions({ gfm: true, breaks: true });
 
+interface DocSection {
+  id: string;
+  title: string;
+  level: 2 | 3 | 4;
+}
+
 export default function DetailPage() {
   const { code } = useParams<{ code: string }>();
   const navigate = useNavigate();
@@ -19,6 +25,50 @@ export default function DetailPage() {
   const [content, setContent] = useState<string>("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const { renderedContent, sections } = useMemo(() => {
+    if (!content) {
+      return { renderedContent: "", sections: [] as DocSection[] };
+    }
+
+    const parser = new DOMParser();
+    const parsed = parser.parseFromString(content, "text/html");
+    const nextSections: DocSection[] = [];
+    const usedIds = new Set<string>();
+
+    const headings = Array.from(
+      parsed.body.querySelectorAll("h2, h3, h4"),
+    ) as HTMLHeadingElement[];
+
+    headings.forEach((heading, index) => {
+      const title = heading.textContent?.trim();
+      if (!title) return;
+
+      const level = Number(heading.tagName.replace("H", "")) as 2 | 3 | 4;
+      const base = title
+        .toLowerCase()
+        .replace(/\s+/g, "-")
+        .replace(/[^\w가-힣-]+/g, "")
+        .replace(/-{2,}/g, "-")
+        .replace(/^-|-$/g, "") || `section-${index + 1}`;
+
+      let id = base;
+      let duplicate = 2;
+      while (usedIds.has(id)) {
+        id = `${base}-${duplicate}`;
+        duplicate += 1;
+      }
+
+      usedIds.add(id);
+      heading.id = id;
+      nextSections.push({ id, title, level });
+    });
+
+    return {
+      renderedContent: parsed.body.innerHTML,
+      sections: nextSections,
+    };
+  }, [content]);
 
   const getSeverityBadge = (severity: string) => {
     if (["상", "중", "하", "정보"].includes(severity)) {
@@ -123,14 +173,27 @@ export default function DetailPage() {
   }, [code]);
 
   useEffect(() => {
-    if (!content) return;
+    if (!renderedContent) return;
     const container = document.getElementById("detailContent");
     decorateCodeBlocks(container);
-  }, [content]);
+  }, [renderedContent]);
+
+  useEffect(() => {
+    if (!renderedContent) return;
+    const container = document.getElementById("detailArticle");
+    if (!container) return;
+    container.querySelectorAll("pre").forEach((block, index) => {
+      block.setAttribute("tabindex", "0");
+      block.setAttribute("role", "region");
+      if (!block.getAttribute("aria-label")) {
+        block.setAttribute("aria-label", `코드 블록 ${index + 1}`);
+      }
+    });
+  }, [renderedContent]);
 
   return (
     <div className="detail-wrapper">
-      <header className="detail-header">
+      <header className="detail-header detail-header--stacked">
         <div className="detail-header__title">
           <h1 id="detailTitle">
             {vulnerability ? `[${vulnerability.code}] ${vulnerability.title}` : "취약점 상세 보기"}
@@ -157,6 +220,12 @@ export default function DetailPage() {
           <Link className="primary-btn detail-back" to="/">
             홈
           </Link>
+          <Link className="primary-btn primary-btn--ghost detail-back" to="/script">
+            자동 조치 스크립트
+          </Link>
+          <Link className="primary-btn primary-btn--ghost detail-back" to="/helper">
+            취약점 조치 프로그램
+          </Link>
           {user ? (
             <button type="button" className="link-btn" onClick={logout}>
               로그아웃
@@ -177,43 +246,58 @@ export default function DetailPage() {
         )}
         {error && <div className="detail-message is-error">{error}</div>}
         {!loading && !error && vulnerability && (
-          <>
-            <section className="detail-meta-card">
-              <div className="detail-meta-card__badges">
-                <span className="detail-meta-card__code">{vulnerability.code}</span>
-                <span className={getSeverityBadge(vulnerability.severity)}>
-                  {vulnerability.severity}
-                </span>
-              </div>
-              <dl className="detail-meta-card__info">
-                <div>
-                  <dt>카테고리</dt>
-                  <dd>{vulnerability.category}</dd>
+          <div className="detail-layout">
+            <aside className="detail-sidebar">
+              <section className="detail-meta-card">
+                <div className="detail-meta-card__badges">
+                  <span className="detail-meta-card__code">{vulnerability.code}</span>
+                  <span className={getSeverityBadge(vulnerability.severity)}>
+                    {vulnerability.severity}
+                  </span>
                 </div>
-                <div>
-                  <dt>OS</dt>
-                  <dd>{(vulnerability.os ?? []).join(", ") || "지정 없음"}</dd>
-                </div>
-                <div>
-                  <dt>최종 업데이트</dt>
-                  <dd>{formatDate(vulnerability.updated_at ?? null)}</dd>
-                </div>
-              </dl>
-              {(vulnerability.tags ?? []).length > 0 && (
-                <div className="detail-meta-card__tags">
-                  {(vulnerability.tags ?? []).map((tag) => (
-                    <span key={tag} className="tag">
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
+                <dl className="detail-meta-card__info">
+                  <div>
+                    <dt>카테고리</dt>
+                    <dd>{vulnerability.category}</dd>
+                  </div>
+                  <div>
+                    <dt>OS</dt>
+                    <dd>{(vulnerability.os ?? []).join(", ") || "지정 없음"}</dd>
+                  </div>
+                  <div>
+                    <dt>최종 업데이트</dt>
+                    <dd>{formatDate(vulnerability.updated_at ?? null)}</dd>
+                  </div>
+                </dl>
+                {(vulnerability.tags ?? []).length > 0 && (
+                  <div className="detail-meta-card__tags">
+                    {(vulnerability.tags ?? []).map((tag) => (
+                      <span key={tag} className="tag">
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </section>
+              {sections.length > 0 && (
+                <nav className="detail-outline" aria-label="상세 문서 목차">
+                  <h2>문서 목차</h2>
+                  <ol>
+                    {sections.map((section) => (
+                      <li key={section.id} className={`is-level-${section.level}`}>
+                        <a href={`#${section.id}`}>{section.title}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
               )}
-            </section>
+            </aside>
             <article
-              className="detail-article"
-              dangerouslySetInnerHTML={{ __html: content }}
+              id="detailArticle"
+              className="detail-article detail-article--rich"
+              dangerouslySetInnerHTML={{ __html: renderedContent }}
             />
-          </>
+          </div>
         )}
       </main>
 

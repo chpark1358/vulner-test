@@ -57,6 +57,10 @@ export default function AuthPage({ mode }: AuthPageProps) {
       const rawMessage = err?.message ?? "";
       if (isLogin && /Invalid login credentials/i.test(rawMessage)) {
         setError("아이디 또는 비밀번호가 올바르지 않습니다.");
+      } else if (!isLogin && /Email signups are disabled/i.test(rawMessage)) {
+        setError("현재 회원가입이 비활성화되어 있습니다. 관리자에게 문의해 주세요.");
+      } else if (/Failed to fetch/i.test(rawMessage)) {
+        setError("서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.");
       } else {
         setError(rawMessage || "요청 처리 중 오류가 발생했습니다.");
       }
@@ -84,7 +88,6 @@ export default function AuthPage({ mode }: AuthPageProps) {
               type="text"
               required
               maxLength={32}
-              pattern="[A-Za-z0-9_-]+"
               title="영문, 숫자, '-', '_'만 입력할 수 있습니다."
               autoComplete="username"
               value={identifier}
